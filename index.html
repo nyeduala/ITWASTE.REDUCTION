@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Preservation and Waste Reduction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("arrangement-leftover-wasted-food-cans-veggies.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+    }
+
+    header {
+      background: rgba(0, 100, 0, 0.8);
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: rgba(34, 139, 34, 0.9);
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.6);
+      margin: 20px;
+      border-radius: 10px;
+    }
+
+    form input, form textarea, form button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      background: rgba(255, 255, 255, 0.2);
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    h1, h2, h3 {
+      color: #ffebcd;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Food Preservation and Waste Reduction</h1>
+    <p>Learn, Save, and Share Knowledge</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#learn">Learn</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#notes">My Notes</a>
+    <a href="#members">Group Members</a>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h2>Welcome</h2>
+    <p>This website teaches about food preservation and waste reduction. 
+      Explore articles, leave feedback, take notes, and record group members.</p>
+    <img src="download (5).jpeg" alt="Food Preservation Jars">
+  </section>
+
+  <!-- Learn Section -->
+  <section id="learn">
+    <h2>Learn</h2>
+    <h3>🍎 Food Preservation</h3>
+    <p>Food preservation ensures that food remains safe, nutritious, and tasty for longer periods.</p>
+    <ul>
+      <li><b>Freezing</b> – Keeps fruits, vegetables, and meats fresh.</li>
+      <li><b>Drying</b> – Removes moisture to make food last longer.</li>
+      <li><b>Fermentation</b> – Natural preservation like yogurt, kimchi, and pickles.</li>
+      <li><b>Canning</b> – Airtight sealing prevents spoilage.</li>
+    </ul>
+    <p><b>Benefits:</b> Reduces food waste, saves money, ensures year-round availability, and improves food security.</p>
+    <img src="download (2).jpeg" alt="Waste Sorting Bins">
+
+    <h3>♻️ Waste Reduction</h3>
+    <p>Waste reduction minimizes garbage, conserves resources, and protects the environment.</p>
+    <ul>
+      <li><b>Composting</b> – Turns scraps into natural fertilizer.</li>
+      <li><b>Recycling</b> – Reprocess materials for reuse.</li>
+      <li><b>Responsible Consumption</b> – Buy and store food wisely.</li>
+      <li><b>Reusing</b> – Extend the life of containers and packaging.</li>
+    </ul>
+    <p><b>Benefits:</b> Cleaner environment, less landfill, sustainable living, and resource conservation.</p>
+  </section>
+
+  <!-- Feedback Section -->
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <form onsubmit="saveFeedback(event)">
+      <input type="text" id="username" placeholder="Your Name" required>
+      <textarea id="userfeedback" placeholder="Your Feedback" required></textarea>
+      <button type="submit">Save Feedback</button>
+    </form>
+    <h3>Saved Feedback</h3>
+    <ul id="feedbackList"></ul>
+  </section>
+
+  <!-- Notes Section -->
+  <section id="notes">
+    <h2>My Notes</h2>
+    <form onsubmit="saveNote(event)">
+      <textarea id="noteText" placeholder="Write what you learned..." required></textarea>
+      <button type="submit">Save Note</button>
+    </form>
+    <h3>Saved Notes</h3>
+    <ul id="notesList"></ul>
+  </section>
+
+  <!-- Group Members Section -->
+  <section id="members">
+    <h2>Group Members</h2>
+    <form onsubmit="saveMember(event)">
+      <input type="text" id="memberName" placeholder="Enter Member Name" required>
+      <input type="text" id="indexNumber" placeholder="Enter Index Number" required>
+      <button type="submit">Save Member</button>
+    </form>
+    <h3>Saved Members</h3>
+    <ul id="membersList"></ul>
+  </section>
+
+  <script>
+    // Feedback
+    function saveFeedback(event) {
+      event.preventDefault();
+      const name = document.getElementById('username').value;
+      const feedback = document.getElementById('userfeedback').value;
+      const feedbacks = JSON.parse(localStorage.getItem('feedbacks')) || [];
+      feedbacks.push({ name, feedback });
+      localStorage.setItem('feedbacks', JSON.stringify(feedbacks));
+      displayFeedback();
+      event.target.reset();
+    }
+
+    function displayFeedback() {
+      const feedbacks = JSON.parse(localStorage.getItem('feedbacks')) || [];
+      const list = document.getElementById('feedbackList');
+      list.innerHTML = feedbacks.map(f => `<li><b>${f.name}:</b> ${f.feedback}</li>`).join('');
+    }
+
+    // Notes
+    function saveNote(event) {
+      event.preventDefault();
+      const text = document.getElementById('noteText').value;
+      const notes = JSON.parse(localStorage.getItem('notes')) || [];
+      notes.push(text);
+      localStorage.setItem('notes', JSON.stringify(notes));
+      displayNotes();
+      event.target.reset();
+    }
+
+    function displayNotes() {
+      const notes = JSON.parse(localStorage.getItem('notes')) || [];
+      const list = document.getElementById('notesList');
+      list.innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+    }
+
+    // Members
+    function saveMember(event) {
+      event.preventDefault();
+      const name = document.getElementById('memberName').value;
+      const index = document.getElementById('indexNumber').value;
+      const members = JSON.parse(localStorage.getItem('members')) || [];
+      members.push({ name, index });
+      localStorage.setItem('members', JSON.stringify(members));
+      displayMembers();
+      event.target.reset();
+    }
+
+    function displayMembers() {
+      const members = JSON.parse(localStorage.getItem('members')) || [];
+      const list = document.getElementById('membersList');
+      list.innerHTML = members.map(m => `<li><b>${m.name}</b> – ${m.index}</li>`).join('');
+    }
+
+    // Initialize all
+    displayFeedback();
+    displayNotes();
+    displayMembers();
+  </script>
+</body>
+</html>
